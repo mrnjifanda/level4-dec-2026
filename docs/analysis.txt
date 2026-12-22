@@ -1,0 +1,65 @@
+Course management application - database analysis
+
+Entities and attributes
+
+Category
+- category_id: primary key
+- name: category name (unique)
+- description: optional details
+
+Course
+- course_id: primary key
+- title: course name
+- description: course overview
+- duration_hours: course length
+- category_id: optional foreign key to Category
+
+Student
+- student_id: primary key
+- first_name, last_name
+- email: unique contact address
+
+Instructor
+- instructor_id: primary key
+- first_name, last_name
+- email: unique contact address
+
+CourseInstructor
+- course_id: foreign key to Course
+- instructor_id: foreign key to Instructor
+- The pair is the primary key and records which instructors teach which courses.
+
+Enrollment
+- enrollment_id: primary key
+- student_id: foreign key to Student
+- course_id: foreign key to Course
+- enrolled_at: enrollment date and time
+- status: enrollment state
+- A student can enroll in many courses, and a course can have many students.
+  Enrollment resolves this many-to-many relationship.
+
+Classroom
+- classroom_id: primary key
+- name: room name (unique)
+- location: optional location details
+- capacity: maximum number of students
+
+Schedule
+- schedule_id: primary key
+- course_id: foreign key to Course
+- classroom_id: foreign key to Classroom
+- starts_at, ends_at: session start and end
+
+Relationships
+- One Category can contain many Courses; each Course has zero or one Category.
+- Courses and Instructors have a many-to-many relationship through CourseInstructor.
+- Students and Courses have a many-to-many relationship through Enrollment.
+- One Course has many Schedule sessions.
+- One Classroom can host many Schedule sessions.
+
+MySQL Workbench
+Run analysis.sql on a MySQL server, then use Database > Reverse Engineer to import
+the created schema. Arrange the EER diagram and export it as docs/analysis.png.
+
+The backend implementation uses MongoDB/Mongoose as required by the assignment.
+analysis.sql is the relational representation used to generate and document the ERD.
