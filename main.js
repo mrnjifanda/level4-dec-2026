@@ -1,18 +1,18 @@
-const express = require('express');
 const mongoose = require('mongoose');
 
-mongoose.connect('mongodb://localhost:27017/test1-sep-2024')
-.then(() => {
-    
-    const PORT = 3000;
-    const app = express();
-    app.use(express.json());
+const app = require('./src/app');
 
-    const indexRoute = require('./routes/index.route');
-    app.use('/api', indexRoute);
+const port = Number(process.env.PORT) || 3000;
+const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/course_management';
 
-    app.listen(3000, () => console.log('Application listening on http://localhost:' + PORT));
-})
-.catch(err => {
-    console.error(err)
+async function start() {
+    await mongoose.connect(mongoUri);
+    app.listen(port, () => {
+        console.log(`Application listening on http://localhost:${port}`);
+    });
+}
+
+start().catch(error => {
+    console.error('Unable to start the application:', error);
+    process.exitCode = 1;
 });

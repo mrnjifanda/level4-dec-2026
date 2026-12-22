@@ -63,3 +63,38 @@ The main objective is to develop a web application that facilitates the manageme
 - Implement endpoints to add, edit, and delete courses.
 - Make sure courses can be associated with categories.
 - Add the ability to manage schedules and classrooms for each course.
+
+## Running the API
+
+Install dependencies and make sure MongoDB is running locally:
+
+```powershell
+npm install
+$env:MONGODB_URI = "mongodb://127.0.0.1:27017/course_management"
+npm run dev
+```
+
+The API listens on port 3000 by default. Set `$env:PORT` to use another port.
+
+### Routes
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET, POST | `/api/categories` | List or create course categories |
+| GET, POST | `/api/courses` | List or create courses |
+| GET, PUT, PATCH, DELETE | `/api/courses/:courseId` | Read, update, or delete a course |
+| POST | `/api/students` | Create a student |
+| POST | `/api/courses/:courseId/students` | Enroll an existing student with `{ "studentId": "..." }` |
+| GET, POST | `/api/classrooms` | List or create classrooms |
+| GET, PUT, PATCH, DELETE | `/api/classrooms/:classroomId` | Read, update, or delete a classroom |
+| GET, POST | `/api/courses/:courseId/schedules` | List or add a course schedule |
+| PUT, PATCH, DELETE | `/api/schedules/:scheduleId` | Update or delete a schedule |
+
+Course creation expects `title` and `durationHours`; `description` and `category` are optional.
+Schedule creation expects `classroomId`, `startsAt`, and `endsAt` (ISO 8601 date strings).
+
+## Generating the ER diagram
+
+Run `docs/analysis.sql` on your MySQL server. In MySQL Workbench, use **Database > Reverse Engineer**,
+select the `course_management` schema, then arrange the EER diagram and export it as a PNG to
+`docs/analysis.png`. The entity and relationship notes are in `docs/analysis.txt`.
